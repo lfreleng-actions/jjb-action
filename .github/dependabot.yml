@@ -38,4 +38,8 @@ updates:
       # the advisory ignores in osv-scanner.toml.
       - dependency-name: "setuptools"
         versions: [">=81"]
+      # PyYAML 6.0.5 breaks global-jjb's repeated "<<:" merge keys.
+      # Drop this ignore together with the cap in requirements.in.
+      - dependency-name: "pyyaml"
+        versions: [">=6.0.5"]
     open-pull-requests-limit: 15

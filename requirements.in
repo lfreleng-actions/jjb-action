@@ -16,3 +16,10 @@ jenkins-job-builder==6.5.0
 # fails to load (RELENG-5179). When lifting the cap, also delete
 # osv-scanner.toml, which ignores setuptools advisories the cap pins.
 setuptools<81
+
+# PyYAML 6.0.5 keeps only the last of repeated "<<:" merge keys in a
+# mapping, where earlier releases merged them all. global-jjb's job
+# templates rely on repeated keys, so JJB fails with "Missing
+# parameter". Lift this cap, and the matching Dependabot ignore, once
+# the templates use the list form "<<: [*a, *b]".
+pyyaml<6.0.5
