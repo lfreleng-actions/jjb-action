@@ -2,10 +2,20 @@
 # SPDX-License-Identifier: Apache-2.0
 # SPDX-FileCopyrightText: 2026 The Linux Foundation
 
+- defaults: &merge-node
+    name: merge-node
+    node: "{build-node}"
+
+- defaults: &merge-type
+    name: merge-type
+    project-type: freestyle
+
 - job-template:
     name: "{project-name}-merge"
     description: "Merge job from this repository's own templates"
-    node: "{build-node}"
-    project-type: freestyle
+    # Keep both merge keys: global-jjb templates rely on this YAML
+    # behavior, and PyYAML 6.0.5 drops the earlier one.
+    <<: *merge-node
+    <<: *merge-type
     builders:
       - shell: echo "Merging {project-name}"
